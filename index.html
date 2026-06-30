@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Blog Platform</title>
+    <meta name="description" content="A sleek, modern blogging platform built with vanilla JavaScript.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header class="glass-header">
+        <nav class="container">
+            <div class="logo" id="nav-logo">
+                <i class="ph-fill ph-feather"></i>
+                <span>LuminaBlog</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-item active" data-target="home-view">Home</a></li>
+                <li><a href="#" class="nav-item" data-target="dashboard-view">Dashboard</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="btn-create-nav" class="btn btn-primary">
+                    <i class="ph ph-plus"></i> Create Post
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Area (SPA Views) -->
+    <main class="container">
+        
+        <!-- Home View: Listing all published posts -->
+        <section id="home-view" class="view active-view">
+            <div class="view-header">
+                <h1>Discover <span class="text-gradient">Ideas</span></h1>
+                <p>Read the latest insights, stories, and thoughts.</p>
+            </div>
+            
+            <div class="controls-bar glass-panel">
+                <div class="search-wrapper">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="search-input" placeholder="Search posts...">
+                </div>
+                <div class="filters">
+                    <select id="category-filter">
+                        <option value="all">All Categories</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Design">Design</option>
+                        <option value="Lifestyle">Lifestyle</option>
+                        <option value="Development">Development</option>
+                    </select>
+                    <select id="sort-select">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="popular">Most Popular</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="blog-grid" id="public-posts-container">
+                <!-- Posts will be injected here by JS -->
+            </div>
+        </section>
+
+        <!-- Dashboard View: Manage user's posts -->
+        <section id="dashboard-view" class="view hidden">
+            <div class="view-header">
+                <h1>Your <span class="text-gradient">Dashboard</span></h1>
+                <p>Manage your drafts and published posts.</p>
+            </div>
+            <div class="dashboard-stats glass-panel">
+                <div class="stat-card">
+                    <h3>Total Posts</h3>
+                    <p id="stat-total">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Published</h3>
+                    <p id="stat-published">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Drafts</h3>
+                    <p id="stat-drafts">0</p>
+                </div>
+            </div>
+            <div class="dashboard-list glass-panel" id="dashboard-posts-container">
+                <!-- User's posts injected here -->
+            </div>
+        </section>
+
+        <!-- Editor View: Create or Edit Post -->
+        <section id="editor-view" class="view hidden">
+            <div class="view-header">
+                <h1 id="editor-title">Create <span class="text-gradient">Post</span></h1>
+            </div>
+            <form id="editor-form" class="glass-panel">
+                <input type="hidden" id="edit-post-id">
+                <div class="form-group">
+                    <label for="post-title">Title</label>
+                    <input type="text" id="post-title" required placeholder="Enter an engaging title">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="post-author">Author Name</label>
+                        <input type="text" id="post-author" required placeholder="Your Name">
+                    </div>
+                    <div class="form-group">
+                        <label for="post-category">Category</label>
+                        <select id="post-category" required>
+                            <option value="Technology">Technology</option>
+                            <option value="Design">Design</option>
+                            <option value="Lifestyle">Lifestyle</option>
+                            <option value="Development">Development</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="post-image">Featured Image URL</label>
+                    <input type="url" id="post-image" required placeholder="https://example.com/image.jpg">
+                    <div class="image-preview-container hidden" id="image-preview-container">
+                        <img id="image-preview" src="" alt="Preview">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="post-content">Content</label>
+                    <textarea id="post-content" required rows="12" placeholder="Write your thoughts here..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-edit">Cancel</button>
+                    <button type="button" class="btn btn-outline" id="btn-save-draft">Save Draft</button>
+                    <button type="submit" class="btn btn-primary" id="btn-publish-post">Publish</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Single Post View -->
+        <section id="single-post-view" class="view hidden">
+            <button class="btn btn-icon back-btn" id="btn-back-home">
+                <i class="ph ph-arrow-left"></i> Back
+            </button>
+            <article class="single-post-container" id="single-post-content">
+                <!-- Content injected by JS -->
+            </article>
+            <div class="comments-section" id="comments-section">
+                <h3>Comments</h3>
+                <form id="comment-form" class="glass-panel">
+                    <input type="hidden" id="comment-post-id">
+                    <div class="form-group">
+                        <input type="text" id="comment-author" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="comment-text" rows="3" placeholder="Leave a comment..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Post Comment</button>
+                </form>
+                <div id="comments-list" class="comments-list">
+                    <!-- Comments injected by JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="logo">
+                <i class="ph-fill ph-feather"></i>
+                <span>LuminaBlog</span>
+            </div>
+            <p>&copy; 2026 LuminaBlog. Crafted with Vanilla JS.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
